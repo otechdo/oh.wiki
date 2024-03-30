@@ -2,6 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/otechdo/arch/main/archlinux.svg" alt="archlinux" align="right" width="250">
 
+[![zuu](https://github.com/otechdo/arch/actions/workflows/zuu.yml/badge.svg)](https://github.com/otechdo/arch/actions/workflows/zuu.yml)
+
 A archlinux installer, manager for advanced arch users.
 
 - [@archlinux](https://archlinux.org)
