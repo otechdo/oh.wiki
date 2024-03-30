@@ -8,12 +8,6 @@ A archinstaller, manager for advanced arch users.
 loadkeys <keymap>
 ```
 
-##  Sync clock
-
-```bash
-timedatectl set-ntp true
-```
-
 ##  Create three partitions:
 
 * 1 4096MB EFI partition  # ef00
@@ -57,16 +51,10 @@ mount /dev/sda1 /mnt/boot
 reflector -c <country> --sort rate --save /etc/pacman.d/mirrorlist -p https
 ```
 
-## Enabled multilib repository
-
-```bash
-vim /etc/pacman.conf
-```
-
 ## Update package signing keys
 
 ```bash
-pacman-key --init && pacman-key --populate 
+pacman-key --init && pacman-key --populate
 ```
 
 ## Refresh package signing keys
@@ -78,7 +66,7 @@ pacman-key --refresh-keys
 ## Install the base system
 
 ```bash
-pacstrap /mnt base base-devel linux linux-firmware vim git efibootmgr rustup sudo networkmanager reflector <sheel>
+pacstrap /mnt base base-devel linux linux-firmware vim git efibootmgr rustup sudo grub networkmanager reflector <shell>
 ```
 
 ##  Generate fstab
@@ -93,12 +81,24 @@ genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
+## Enabled multilib repository
+
+```bash
+vim /etc/pacman.conf
+```
+
+##  Sync clock
+
+```bash
+timedatectl set-ntp true
+```
+
 ## Create your account
 
 ### Create user
 
 ```bash
-useradd -m -g users -g wheel -s <shell> <username>
+useradd -m -g users -g wheel -c 'REAL NAME' -s <shell> <username>
 ```
 
 ### Create root password
@@ -141,6 +141,24 @@ paru -Syu arch
 
 ```bash
 arch
+```
+
+## Exit chroot
+
+```bash
+exit
+```
+
+## Umount partitions
+
+```bash
+umount -R /mnt
+```
+
+## Restart on the new system
+
+```bash
+reboot
 ```
 
 ## Key Bindings
@@ -261,8 +279,6 @@ These key bindings may be used in [`Editor`] prompts.
 | <kbd>enter</kbd> | Submit the current content of the temporary file being edited. |
 
 
-
-
 [`Text`]: https://docs.rs/inquire/*/inquire/prompts/text/struct.Text.html
 [`DateSelect`]: https://docs.rs/inquire/*/inquire/prompts/dateselect/struct.DateSelect.html
 [`Select`]: https://docs.rs/inquire/*/inquire/prompts/select/struct.Select.html
@@ -271,4 +287,3 @@ These key bindings may be used in [`Editor`] prompts.
 [`Editor`]: https://docs.rs/inquire/*/inquire/prompts/editor/struct.Editor.html
 [`customtype`]: https://docs.rs/inquire/*/inquire/struct.CustomType.html
 [`Password`]: https://docs.rs/inquire/*/inquire/prompts/password/struct.Password.html
-
