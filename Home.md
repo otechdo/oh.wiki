@@ -113,7 +113,7 @@ passwd root
 passwd <username>
 ```
 
-### Add to sudoers
+### Add your account to sudoers 
 
 ```bash
 echo '<username> ALL=(ALL) ALL' > /etc/sudoers.d/<username>
@@ -125,14 +125,13 @@ echo '<username> ALL=(ALL) ALL' > /etc/sudoers.d/<username>
 su <username> && cd ~
 ```
 
-## Install Paru
+## Install paru
 
 ```bash
 git clone https://aur.archlinux.org/paru && cd paru && makepkg -si && cd .. && rm -rf paru
 ```
 
-## Install eywa
-
+## Install arch
 ```bash
 paru -Syu arch
 ```
