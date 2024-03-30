@@ -8,7 +8,7 @@ A archinstaller, manager for advanced arch users.
 loadkeys <keymap>
 ```
 
-##  Create three partitions:
+##  Create two partitions:
 
 * 1 4096MB EFI partition  # ef00
 * 2 100% Linux partition  # 8300
@@ -22,22 +22,16 @@ cgdisk /dev/sda
 ### /boot
 
 ```bash
-mkfs.ext2 /dev/sda1
-```
-
-### /boot/efi
-
-```bash
-mkfs.fat -F32 /dev/sda2
+mkfs.vfat -F 32 /dev/sda1
 ```
 
 ### /
 
 ```bash
-mkfs.ext4  /dev/sda3
+mkfs.ext4 /dev/sda2
 ```
 
-## Mount EFI partition
+## Mount partitions
 
 ```bash
 mount /dev/sda2 /mnt
