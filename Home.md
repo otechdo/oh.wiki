@@ -136,22 +136,8 @@ git clone https://github.com/otechdo/arch && cd arch && cargo run -- setup
 ### From Aur
 
 ```bash
-paru -Syu arch
+paru -Syu arch && arch setup
 ```
-
-## List available arch commands 
-
-```bash
-arch --help
-```
-
-## Personalize arch
-
-```bash
-arch setup
-```
-
-
 
 ## Exit chroot
 
