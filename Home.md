@@ -66,7 +66,13 @@ vim /etc/pacman.conf
 ## Update package signing keys
 
 ```bash
-pacman-key --init && pacman-key --populate && pacman-key --refresh-keys
+pacman-key --init && pacman-key --populate 
+```
+
+## Refresh package signing keys
+
+```bash
+pacman-key --refresh-keys
 ```
 
 ## Install the base system
