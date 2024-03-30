@@ -72,7 +72,7 @@ genfstab -U /mnt >> /mnt/etc/fstab
 ##  Enter inside the new system
 
 ```bash
-arch-chroot /mnt && cd
+arch-chroot /mnt && cd ~
 ```
 
 ## Enabled multilib repository
