@@ -92,7 +92,7 @@ timedatectl set-ntp true
 ### Create user
 
 ```bash
-useradd -m -g users -g wheel -c 'REAL NAME' -s <shell> <username>
+useradd -m -g wheel -c 'REAL NAME' -s <shell> <username>
 ```
 
 ### Create root password
@@ -113,7 +113,7 @@ passwd <username>
 echo '<username> ALL=(ALL) ALL' > /etc/sudoers.d/<username>
 ```
 
-## Checkout user
+## Checkout on your account
 
 ```bash
 su <username> && cd ~
@@ -126,15 +126,32 @@ git clone https://aur.archlinux.org/paru && cd paru && makepkg -si && cd .. && r
 ```
 
 ## Install arch
+ 
+### From GitHub
+
+```bash
+git clone https://github.com/otechdo/arch && cd arch && cargo run -- setup
+```
+
+### From Aur
+
 ```bash
 paru -Syu arch
+```
+
+## List available arch commands 
+
+```bash
+arch --help
 ```
 
 ## Personalize arch
 
 ```bash
-arch
+arch setup
 ```
+
+
 
 ## Exit chroot
 
