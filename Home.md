@@ -1,6 +1,8 @@
 # Arch
 
-A archinstaller, manager for advanced arch users.
+<img src"https://raw.githubusercontent.com/otechdo/arch/main/archlinux.png" alt="archlinux" float="right" width="250"> 
+A archlinux installer, manager for advanced arch users.
+
 
 ##  Set desired keymap
 
